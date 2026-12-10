@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from app.views.head_manual_view import HeadManualView
 from app.views.head_lookat_view import HeadLookAtView
+from app.views.handR_manual_view import HandRightManualView
 
 class HomeView(ctk.CTkFrame):
     def __init__(self, parent, controller):
@@ -21,6 +22,9 @@ class HomeView(ctk.CTkFrame):
         self.btn_home = ctk.CTkButton(self.side_menu, text="Home", command=self.show_home)
         self.btn_home.pack(padx=10, pady=10)
 
+        self.btn_handR_manual = ctk.CTkButton(self.side_menu, text="Hand Right Manual", command=self.show_handR_manual)
+        self.btn_handR_manual.pack(padx=10, pady=10)
+
         self.btn_head_manual = ctk.CTkButton(self.side_menu, text="Head Manual", command=self.show_head_manual)
         self.btn_head_manual.pack(padx=10, pady=10)
 
@@ -33,6 +37,7 @@ class HomeView(ctk.CTkFrame):
 
         #View Dictionary
         self.views = {
+            'handR_manual_view': None,
             'head_manual_view': None,
             'head_lookat_view': None
         }
@@ -50,14 +55,17 @@ class HomeView(ctk.CTkFrame):
         test_label = ctk.CTkLabel(self.content_frame, text="Test")
         test_label.pack(pady=20)
 
+    def show_handR_manual(self):
+        self.clear_content()
+        self.views['handR_manual_view'] = HandRightManualView(self.content_frame, self.controller)
+        self.views['handR_manual_view'].pack(fill="both", expand=True)
+
     def show_head_manual(self):
         self.clear_content()
-        # self.head_manual_view = HeadManualView(self.content_frame, self.controller)
         self.views['head_manual_view'] = HeadManualView(self.content_frame, self.controller)
         self.views['head_manual_view'].pack(fill="both", expand=True)
 
     def show_head_lookat(self):
         self.clear_content()
-        # self.head_lookat_view = HeadLookAtView(self.content_frame, self.controller)
         self.views['head_lookat_view'] = HeadLookAtView(self.content_frame, self.controller)
         self.views['head_lookat_view'].pack(fill="both", expand=True)

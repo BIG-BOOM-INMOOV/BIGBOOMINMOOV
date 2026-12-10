@@ -13,14 +13,14 @@ class HeadLookAtView(ctk.CTkFrame):
         self.video_label = ctk.CTkLabel(self, text="")
         self.video_label.pack(padx=10, pady=10)
 
-        self.horizontal_mtr = self.controller.horizontal_mtr
-        self.vertical_mtr = self.controller.vertical_mtr
+        self.neckX_mtr = self.controller.neckX_mtr
+        self.neckY_mtr = self.controller.neckY_mtr
 
-        self.horizontal_angle = 90
-        self.vertical_angle = 90
+        self.neckX_angle = 90
+        self.neckY_angle = 90
 
-        self.horizontal_mtr.write(self.horizontal_angle)
-        self.vertical_mtr.write(self.vertical_angle)
+        self.neckX_mtr.write(self.neckX_angle)
+        self.neckY_mtr.write(self.neckY_angle)
 
         self.cap = cv2.VideoCapture(0)
 
